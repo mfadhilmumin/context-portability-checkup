@@ -26,7 +26,9 @@ Then open http://127.0.0.1:4174.
 
 ## Deploy readiness
 
-The folder contains a Vercel static-site configuration and security headers. Deployment and public repository creation are intentionally left for the release approval step.
+Public repository: https://github.com/mfadhilmumin/context-portability-checkup
+
+Production site: https://context-portability-checkup.vercel.app
 
 ## Sources behind the MVP
 

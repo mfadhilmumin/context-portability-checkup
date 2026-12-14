@@ -1,7 +1,7 @@
 # QA Report — Context Portability Checkup
 
 Date: 15 December 2026 (UTC+8)
-Status: Local prototype verified; public release not approved.
+Status: QA passed; public GitHub repository and Vercel production site are live.
 
 ## Scope
 
@@ -22,4 +22,4 @@ The prototype checks Markdown instruction files, Agent Skills frontmatter, commo
 
 - ZIP archives are not supported in this first version; choose files or a folder.
 - The checks are structural and heuristic. Manifest formats vary by product, and runtime behavior must be tested in the destination agent.
-- This project has not been pushed to GitHub or deployed to Vercel.
+- GitHub main is at commit 73732b4. The production URL returns HTTP 200 and serves the expected app title.
