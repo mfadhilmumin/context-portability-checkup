@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ee">
+    <meta name="description" content="Audit struktur instruksi, skills, dan konfigurasi agen secara lokal di browser.">
+    <title>Context Portability Checkup</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Context Portability Checkup">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>FIELDNOTES <small>TOOLS / 001</small></span>
+      </a>
+      <div class="privacy-chip"><span class="pulse"></span> AUDIT LOKAL · TANPA UPLOAD</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>01</span> PORTABILITY CHECKUP <i></i> BETA</div>
+        <h1>Bawa konteks kerja.<br><em>Bukan mulai dari nol.</em></h1>
+        <p class="lead">Periksa struktur instruksi, skills, dan konfigurasi agen sebelum memindahkan proyek ke alat lain.</p>
+      </section>
+
+      <section class="workspace" aria-label="Pemeriksaan proyek">
+        <div class="input-card">
+          <div class="card-head">
+            <div><span class="step">LANGKAH 01</span><h2>Pilih bahan audit</h2></div>
+            <span class="file-count" id="file-count">0 berkas</span>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="region" aria-label="Area jatuhkan berkas atau pilih berkas">
+            <div class="drop-icon" aria-hidden="true">↥</div>
+            <strong>Jatuhkan berkas di sini</strong>
+            <span>Markdown, JSON, YAML, TOML · maks. 5 MB per berkas</span>
+            <div class="button-row">
+              <button class="button button-dark" id="choose-files" type="button">Pilih berkas</button>
+              <button class="button button-light" id="choose-folder" type="button">Pilih folder</button>
+            </div>
+          </div>
+          <input id="file-input" type="file" multiple accept=".md,.markdown,.json,.yaml,.yml,.toml,.txt,.xml" hidden>
+          <input id="folder-input" type="file" multiple webkitdirectory hidden>
+          <div class="sample-row">
+            <span>Belum ada bahan?</span>
+            <button class="text-button" id="load-sample" type="button">Coba dengan data contoh <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="selected-files" id="selected-files" aria-live="polite"></div>
+          <div class="privacy-note"><span aria-hidden="true">◉</span><p>Berkas dibaca sementara di browser. Isinya tidak dikirim atau disimpan. Laporan hanya memuat nama berkas dan temuan.</p></div>
+        </div>
+
+        <div class="report-card" id="report-card">
+          <div class="card-head report-head">
+            <div><span class="step">LANGKAH 02</span><h2>Ringkasan audit</h2></div>
+            <span class="status-pill status-idle" id="overall-status">MENUNGGU BERKAS</span>
+          </div>
+          <div class="report-empty" id="report-empty">
+            <div class="empty-illustration" aria-hidden="true"><span class="paper"></span><span class="check">✓</span></div>
+            <strong>Belum ada yang diperiksa</strong>
+            <p>Tambahkan berkas untuk melihat apa yang sudah rapi dan bagian yang perlu ditinjau.</p>
+          </div>
+          <div class="report-content" id="report-content" hidden>
+            <div class="score-row">
+              <div><span class="metric-label">TEMUAN SIAP</span><strong id="ready-count">0</strong></div>
+              <div><span class="metric-label">PERLU DITINJAU</span><strong id="review-count">0</strong></div>
+              <div><span class="metric-label">BERKAS DIBACA</span><strong id="scanned-count">0</strong></div>
+            </div>
+            <div class="findings" id="findings" aria-live="polite"></div>
+            <div class="report-actions">
+              <button class="button button-dark" id="download-report" type="button">Unduh laporan .md</button>
+              <button class="button button-light" id="reset-audit" type="button">Hapus hasil</button>
+            </div>
+          </div>
+          <p class="scope-note">Pemeriksaan struktur dan metadata saja. Hasil ini tidak membuktikan kompatibilitas runtime antarproduk.</p>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="info-card">
+          <span class="step">APA YANG DIPERIKSA</span>
+          <h3>Struktur yang mudah dibawa</h3>
+          <p><code>AGENTS.md</code>, metadata <code>SKILL.md</code>, dan JSON konfigurasi agen yang umum. Skema khusus vendor ditandai untuk tinjauan manual.</p>
+        </article>
+        <article class="info-card accent-card">
+          <span class="step">BATASAN BETA</span>
+          <h3>Portabel ≠ otomatis kompatibel</h3>
+          <p>Setiap aplikasi punya dukungan dan aturan sendiri. Gunakan laporan sebagai checklist awal, lalu uji di tujuan sebenarnya.</p>
+        </article>
+      </section>
+    </main>
+    <footer><span>FIELDNOTES / 2026</span><span>Data tetap di perangkat Anda.</span></footer>
+  </body>
+</html>
